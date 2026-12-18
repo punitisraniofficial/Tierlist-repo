@@ -158,4 +158,21 @@
       100% { transform: translateX(620px); }
     }
 
-    
+
+/* Keep the replay visible without making the desktop or mobile header wider. */
+.bar-tools { display:flex; align-items:center; justify-content:flex-end; gap:.15rem .75rem; flex-wrap:wrap; }
+#replayIntro { white-space:nowrap; min-height:32px; font-size:.875rem; padding:.3rem .55rem; }
+@media(max-width:520px) {
+  .bar { flex-wrap:wrap; }
+  .bar-tools { width:100%; justify-content:space-between; }
+  #replayIntro { padding-inline:0; }
+}
+#ruvviIntro[open] { z-index:100; }
+#ruvviIntro .intro-stage {
+  width: min(92vw, 76vh, 560px);
+  width: min(92vw, 76dvh, 560px);
+}
+@media(prefers-reduced-motion:reduce) {
+  /* The intro runs only when explicitly requested in this mode. */
+  #ruvviIntro svg { filter:none; }
+}

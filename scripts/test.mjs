@@ -142,3 +142,57 @@ test('Vercel rewrites preserve folder, resource key and streaming Range headers'
   const invalid=await req('/api/drive?_route=media&_id=invalid');assert.equal(invalid.status,404);
  }finally{globalThis.fetch=previous}
 });
+
+test('logo intro waits for a visible tab and can be replayed with reduced motion enabled', async () => {
+ const {readFile}=await import('node:fs/promises');
+ const {runInNewContext}=await import('node:vm');
+ const code=await readFile(new URL('../src/intro.js',import.meta.url),'utf8');
+ function setup({hidden=false,reduce=false}={}){
+  const nodes={}; const frames=new Map(), timers=new Map(); let id=0;
+  const doc=new EventTarget(); doc.hidden=hidden;
+  class Node extends EventTarget {
+   attrs=new Set();
+   hasAttribute(name){return this.attrs.has(name)}
+   setAttribute(name){this.attrs.add(name)}
+   removeAttribute(name){this.attrs.delete(name)}
+   showModal(){this.setAttribute('open')}
+   close(){this.removeAttribute('open');this.dispatchEvent(new Event('close'))}
+   focus(){doc.activeElement=this}
+  }
+  for(const n of ['ruvviIntro','introStage','skipIntro','replayIntro','title']) nodes[n]=new Node();
+  nodes.introStage.classList=new Set();
+  nodes.introStage.classList.remove=nodes.introStage.classList.delete.bind(nodes.introStage.classList);
+  doc.getElementById=n=>nodes[n];doc.querySelector=()=>null;
+  doc.body=new Node();doc.activeElement=doc.body;
+  runInNewContext(code,{document:doc,Event,window:{
+   matchMedia:()=>({matches:reduce}),
+   requestAnimationFrame(cb){frames.set(++id,cb);return id},
+   cancelAnimationFrame(n){frames.delete(n)},
+   setTimeout(cb){timers.set(++id,cb);return id},
+   clearTimeout(n){timers.delete(n)}
+  }});
+  return {nodes,doc,timers,tick(){const queued=[...frames.values()];frames.clear();queued.forEach(cb=>cb())}};
+ }
+ const bg=setup({hidden:true});
+ assert.equal(bg.nodes.ruvviIntro.hasAttribute('open'),false);
+ bg.doc.hidden=false;bg.doc.dispatchEvent(new Event('visibilitychange'));
+ assert.equal(bg.nodes.ruvviIntro.hasAttribute('open'),true);
+ bg.tick();assert.equal(bg.nodes.introStage.classList.has('playing'),false);
+ bg.tick();assert.equal(bg.nodes.introStage.classList.has('playing'),true);
+ bg.doc.hidden=true;bg.doc.dispatchEvent(new Event('visibilitychange'));
+ assert.equal(bg.timers.size,0);
+ bg.doc.hidden=false;bg.doc.dispatchEvent(new Event('visibilitychange'));
+ bg.tick();bg.tick();assert.equal(bg.nodes.introStage.classList.has('playing'),true);
+ bg.nodes.skipIntro.dispatchEvent(new Event('click'));
+ assert.equal(bg.nodes.ruvviIntro.hasAttribute('open'),false);
+ assert.equal(bg.doc.activeElement,bg.nodes.title);
+ const rm=setup({reduce:true});
+ assert.equal(rm.nodes.ruvviIntro.hasAttribute('open'),false);
+ assert.equal(rm.nodes.replayIntro.hidden,false);
+ rm.nodes.replayIntro.focus();
+ rm.nodes.replayIntro.dispatchEvent(new Event('click'));
+ rm.tick();rm.tick();assert.equal(rm.nodes.introStage.classList.has('playing'),true);
+ for(const finish of rm.timers.values()) finish();
+ assert.equal(rm.nodes.ruvviIntro.hasAttribute('open'),false);
+ assert.equal(rm.doc.activeElement,rm.nodes.replayIntro);
+});
