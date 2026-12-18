@@ -15,6 +15,7 @@ function stored(){
 let state=stored(), mode='drive', clips=[], driveClips=[], current=null, video=null, picture=null, epoch=0, loading=false, ready=false, captureBusy=false, localClips=[], rankId=null, hintTimer=null, dragId=null, storageOK=true;
 let viewerTimer=null,viewerRankId=null,viewerDrag=null,nativeActive=false,galleryFilter='all',galleryPage=0,creditsOpen=false,suspendedEmbed=null;
 const perPage=24;
+const pageMotion=matchMedia('(prefers-reduced-motion: no-preference)');
 const isImage=c=>c?.kind==='image'||c?.mime?.startsWith('image/');
 const isCreditsFile=name=>/(?:^|[ ._-])credits?(?=[ ._-])/i.test(name)&&/\.(png|jpe?g|webp)$/i.test(name);
 function say(msg){
@@ -82,6 +83,10 @@ function renderGallery(){
  $('galleryPageStatus').textContent=list.length?(first+1)+'–'+(first+page.length)+' of '+list.length:'';
  $('galleryPrev').disabled=galleryPage===0;$('galleryNext').disabled=galleryPage>=max;
  root.replaceChildren();
+ if(pageMotion.matches && typeof root.animate==='function' && root.closest('.page-revealed')) {
+  root.getAnimations().forEach(animation=>animation.cancel());
+  root.animate([{opacity:.65},{opacity:1}],{duration:200,easing:'ease-out'});
+ }
  if(!page.length){root.append(node('p',loading?'Loading media…':clips.length?'No media match your search.':'Fetch a public Drive folder to see its media here.','helper'));return}
  for(const c of page){
   const kind=isImage(c)?'Image':'Video', b=node('button',undefined,'gallery-card');
@@ -433,3 +438,27 @@ window.addEventListener('keydown',e=>{
 });
 try{const restored=parseFolderLink(localStorage.getItem(folderMemory)||'');if(restored)$('driveFolder').value=restored.url}catch{}
 renderBoard();syncDeck();renderGallery();refresh();
+
+// Reveal the main page after the splash, then animate each lower section only once.
+function beginPageMotion(){
+ if(!pageMotion.matches)return;
+ const hero=document.querySelector('.hero');
+ const sections=[...document.querySelectorAll('.board-panel, .stream-grid > .panel, .gallery-panel, .wrap > footer')];
+ hero?.classList.add('page-revealed');
+ if(typeof IntersectionObserver!=='function')return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   if(pageMotion.matches)entry.target.classList.add('page-revealed');
+   observer.unobserve(entry.target);
+  }
+ },{rootMargin:'0px 0px -10% 0px'});
+ sections.forEach(section=>observer.observe(section));
+}
+function queuePageMotion(){
+ const intro=$('ruvviIntro');
+ if(intro?.open)intro.addEventListener('close',beginPageMotion,{once:true});
+ else beginPageMotion();
+}
+if(document.readyState==='complete')queuePageMotion();
+else document.addEventListener('DOMContentLoaded',queuePageMotion,{once:true});

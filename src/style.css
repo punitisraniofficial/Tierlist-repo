@@ -125,3 +125,40 @@ dialog{border:1px solid #e6b0c5;border-radius:20px;padding:1.25rem;background:#f
   html { scroll-behavior: auto; }
   .viewer-top, .viewer-bar { transition: none; }
 }
+
+/* Main stream desk motion: no hidden content or animated drag/drop targets. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero.page-revealed .hero-copy, .hero.page-revealed .hero-art,
+  .wrap .panel.page-revealed, .wrap > footer.page-revealed {
+    animation: mainDeskReveal 420ms var(--motion-out) backwards;
+  }
+  .hero.page-revealed .hero-art { animation-delay: 75ms; }
+  .stream-grid .deck-panel.page-revealed { animation-delay: 65ms; }
+  .hero-art img { transition: scale 280ms var(--motion-out), translate 280ms var(--motion-out); }
+  .hero-art .stamp { transition: rotate 220ms var(--motion-out), translate 220ms var(--motion-out); }
+  .wordmark img { transition: scale var(--motion-fast), rotate var(--motion-fast); }
+  .wrap .tier-card { transition: box-shadow var(--motion-fast), border-color var(--motion-fast); }
+  .wrap .tier-card img { transition: scale 200ms var(--motion-out); }
+  .wrap :is(.board-panel,.player-panel,.deck-panel,.gallery-panel) {
+    transition: border-color var(--motion-panel), box-shadow var(--motion-panel);
+  }
+  .wrap .tier-card:focus-visible { outline: 2px solid #a82e62; outline-offset: 2px; }
+  .deck-panel summary { transition: color var(--motion-fast), background-color var(--motion-fast); border-radius: 5px; }
+  @media (hover: hover) and (pointer: fine) {
+    .wordmark:hover img { scale: 1.08; rotate: -5deg; }
+    .hero:hover .hero-art img { scale: 1.04; translate: 0 -3px; }
+    .hero:hover .hero-art .stamp { rotate: 3deg; translate: 0 -2px; }
+    .wrap .tier-card:not(:active):hover { border-color: #a54b73; box-shadow: 0 2px 8px #68153948; }
+    .wrap .tier-card:not(:active):hover img { scale: 1.08; }
+    .wrap :is(.board-panel,.player-panel,.deck-panel,.gallery-panel):hover { border-color: #dfadc0; box-shadow: 0 5px 13px #6e244112; }
+    .deck-panel summary:hover { background-color: #f8e3ea; color: var(--pink); }
+  }
+  @supports selector(details::details-content) {
+    .deck-panel details::details-content {
+      opacity: 0;
+      transition: opacity var(--motion-panel) var(--motion-out), content-visibility var(--motion-panel) allow-discrete;
+    }
+    .deck-panel details[open]::details-content { opacity: 1; }
+  }
+}
+@keyframes mainDeskReveal { from { opacity: .35; } to { opacity: 1; } }
