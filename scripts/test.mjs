@@ -109,3 +109,36 @@ test('stream credits are excluded from the deck by filename and known Drive ID',
  const input=entry('1QC-qUUw4ihPDGcgxjSBlksYtinFqmB0v','Renamed.webp','image/webp')+entry('brandNewCredits12345','Ruvvi Stream Credits.jpg','image/jpeg')+entry('realFoodAsset12234','Street-Food-109.png','image/png')+entry('someValidVideo1234','Street-Food-01.mp4','video/mp4');
  assert.deepEqual(parseFolder(input).map(x=>x.name),['Street-Food-01.mp4','Street-Food-109.png']);
 });
+
+test('Vercel rewrites preserve folder, resource key and streaming Range headers',async()=>{
+ const {default:vercel}=await import('../api/drive.js');
+ const previous=globalThis.fetch;
+ const folder='vercelFixtureFolder1';
+ globalThis.fetch=async (u,opts)=>{
+  const dest=new URL(u);
+  if(dest.hostname==='drive.google.com'){
+   assert.equal(dest.searchParams.get('id'),folder);
+   assert.equal(dest.searchParams.get('resourcekey'),'fixture_key');
+   return new Response(html);
+  }
+  if(dest.hostname==='drive.usercontent.google.com'){
+   assert.equal(dest.searchParams.get('id'),a);
+   assert.equal(opts.headers.get('Range'),'bytes=0-4');
+   return new Response('vid12',{status:206,headers:{'Content-Type':'video/mp4','Content-Range':'bytes 0-4/100','Accept-Ranges':'bytes'}});
+  }
+  if(dest.hostname==='lh3.googleusercontent.com')return new Response('thumb',{headers:{'content-type':'image/jpeg'}});
+  throw Error('Unexpected upstream');
+ };
+ try {
+  const req=(path,options)=>vercel.fetch(new Request('https://app.example'+path,options));
+  const query='folder='+folder+'&resourcekey=fixture_key';
+  const list=await req('/api/drive?_route=clips&'+query);
+  assert.equal(list.status,200);assert.equal((await list.json()).clips.length,2);
+  const direct=await req('/api/clips?'+query);assert.equal(direct.status,200);
+  const media=await req('/api/drive?_route=media&_id='+a+'&'+query,{headers:{Range:'bytes=0-4'}});
+  assert.equal(media.status,206);assert.equal(media.headers.get('content-range'),'bytes 0-4/100');assert.equal(await media.text(),'vid12');
+  const cover=await req('/api/drive?_route=cover&_id='+a+'&'+query);assert.equal(cover.headers.get('content-type'),'image/jpeg');
+  const missing=await req('/api/drive?_route=media&_id=notInTheFolderABC&'+query);assert.equal(missing.status,404);
+  const invalid=await req('/api/drive?_route=media&_id=invalid');assert.equal(invalid.status,404);
+ }finally{globalThis.fetch=previous}
+});

@@ -64,8 +64,7 @@ function asset(path){
 }
 function json(o,status=200){return Response.json(o,{status,headers:{'Cache-Control':'no-store'}})}
 function mediaURL(id){const u=new URL(driveBase);u.searchParams.set('id',id);u.searchParams.set('export','download');return u.href}
-export default {
- async fetch(request) {
+export async function handleDrive(request) {
   try {
    if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed'},405);
    const url=new URL(request.url);
@@ -95,8 +94,15 @@ export default {
     for(const k of ['content-type','content-length','content-range','accept-ranges'])if(r.headers.has(k))out.set(k,r.headers.get(k));
     return new Response(r.body,{status:r.status,headers:out});
    }
-   const res=asset(url.pathname==='/'?'/index.html':url.pathname);
-   return res||json({error:'Not found'},404);
+   return json({error:'Not found'},404);
   }catch(_){return json({error:'Drive or the network did not respond. Refresh to try again.'},502)}
+}
+
+export default {
+ fetch(request) {
+  const path=new URL(request.url).pathname;
+  if(path.startsWith('/api/'))return handleDrive(request);
+  if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed'},405);
+  return asset(path==='/'?'/index.html':path)||json({error:'Not found'},404);
  }
 };

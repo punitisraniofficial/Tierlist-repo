@@ -1,1 +1,19 @@
-{"name":"ruvvi-tierlist-stream","version":"1.0.0","private":true,"type":"module","scripts":{"bundle":"node scripts/bundle.mjs","build":"node scripts/bundle.mjs && bash scripts/build.sh","validate":"node scripts/validate-artifact.mjs","start":"node scripts/bundle.mjs && node scripts/local.mjs","dev":"node scripts/local.mjs","test":"node --test scripts/test.mjs"},"engines":{"node":">=20"}}
+{
+  "name": "ruvvi-tierlist-stream",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "build": "node scripts/build-target.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "start": "node scripts/bundle.mjs && node scripts/local.mjs",
+    "dev": "node scripts/local.mjs",
+    "test": "node --test scripts/test.mjs",
+    "build:sites": "node scripts/bundle.mjs && bash scripts/build.sh",
+    "build:vercel": "node scripts/build-vercel.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

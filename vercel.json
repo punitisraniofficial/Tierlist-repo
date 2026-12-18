@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "public-build",
+  "functions": {
+    "api/drive.js": { "maxDuration": 45 }
+  },
+  "rewrites": [
+    { "source": "/api/clips", "destination": "/api/drive?_route=clips" },
+    { "source": "/api/cover/:id", "destination": "/api/drive?_route=cover&_id=:id" },
+    { "source": "/api/media/:id", "destination": "/api/drive?_route=media&_id=:id" }
+  ]
+}

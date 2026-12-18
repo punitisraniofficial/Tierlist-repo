@@ -4,11 +4,25 @@ Ruvvi Ch.’s street-food tier-list desk. Website made by ken kaneki and Bunny a
 
 ## Run the source
 
-Install Node.js 20 or newer. Unzip the project, open a terminal in its directory, and run:
+Install Node.js 24 LTS. Unzip the project, open a terminal in its directory, and run:
 
     npm start
 
 Open http://localhost:8787. There are no npm dependencies, Google API keys, or build accounts to configure. The local server binds only to the loopback address. Run `npm test` for the parser and Drive route tests.
+
+## Deploy to Vercel
+
+Import this repository and use the **Other** framework preset. The checked-in
+`vercel.json` uses `npm run build:vercel` and publishes `public-build`.
+If your Vercel project already overrides its build settings, set the output
+directory to **public-build** and remove the old override or use the same build
+command. Redeploy the latest commit, not an old failed deployment.
+
+The build publishes only the page and its assets. The Vercel function handles
+the same `/api/clips`, `/api/cover/:id`, and `/api/media/:id` URLs used by the
+page, including video Range requests. A public Drive folder is still required;
+no API key or `.openai/hosting.json` is needed. For the separate ChatGPT Sites
+checkout, `npm run build:sites` still uses its private hosting manifest.
 
 ## On stream
 
