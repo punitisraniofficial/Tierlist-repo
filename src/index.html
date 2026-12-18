@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Draw, watch and rank weird street food live with Ruvvi Ch.">
+<meta name="theme-color" content="#fff5ed"><title>Tierlist stream</title>
+<link rel="icon" href="/nanase-ruvvi-logo.jpg" type="image/jpeg"><link rel="stylesheet" href="/style.css?v=8">
+<script type="module" src="/app.js?v=8"></script>
+<link rel="stylesheet" href="/intro.css?v=1">
+<script type="module" src="/intro.js?v=2"></script>
+</head>
+<body>
+<header class="bar"><a href="/" class="wordmark" aria-label="Nanase Ruvvi home"><img src="/nanase-ruvvi-logo.jpg" alt="" width="35" height="35">Nanase Ruvvi<span>Stream desk</span></a><div id="syncStatus" class="sync" role="status"><i></i><span>Checking Drive…</span></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy"><p class="eyebrow">THE BUNBUN TASTING CLUB</p><h1 id="title" tabindex="-1">Tierlist stream</h1><p>Weird street food. Honest rankings.<br>What’s going in S tier tonight?</p><div class="actions"><a class="btn primary" href="#watch">Go to the clip deck</a><a class="btn line" href="#gallery">Bunny gallery</a></div></div>
+  <div class="hero-art"><div class="art-ring"></div><img src="/ruvvi.webp" alt="Ruvvi’s silver-haired bunny model holding a carton of fries"><span class="stamp">THE FOOD<br>REVIEW EDITION</span></div>
+</section>
+<section class="panel board-panel" aria-labelledby="boardHeading">
+  <div class="panel-heading"><div><p class="eyebrow">RUVVI’S RATINGS</p><h2 id="boardHeading">Tier list</h2></div><div class="actions"><button id="save" class="btn line" type="button">Save</button><button id="export" class="btn primary" type="button">Export tier list</button><button id="clear" class="btn subtle" type="button">Clear</button></div></div>
+  <div id="tiers"></div><div class="board-note"><span>Drag a cover into a tier, or tap it to choose a rank.</span><span id="rankCount">0 ranked</span></div>
+</section>
+<section class="stream-grid" id="watch" aria-labelledby="clipHeading">
+ <article class="panel player-panel"><div class="panel-heading"><div><p class="eyebrow">THE CLIP DECK</p><h2 id="clipHeading">Ready to draw?</h2></div><span id="clipSource" class="tag">Google Drive</span></div>
+  <div class="player-dock" id="playerDock"><div class="player" id="player"><div class="placeholder" id="placeholder"><img src="/favicon.svg" alt=""><strong>What’s the next bite?</strong><span>Draw media or open Bunny gallery.</span></div></div></div>
+  <p id="playerMessage" class="helper" role="status"></p>
+  <div class="clip-actions"><button class="btn primary" id="draw" disabled>Draw random clip</button><button class="btn line" id="like" disabled aria-pressed="false">♡ Like</button><button class="btn line" id="add" disabled>Add to tier list</button><button class="btn line" id="fullscreen">Fullscreen viewer</button><a class="btn subtle" id="openDrive" target="_blank" rel="noopener" hidden>Open in Drive</a></div>
+ </article>
+ <aside class="panel deck-panel" aria-labelledby="deckHeading"><p class="eyebrow">STREAM CONTROLS</p><h2 id="deckHeading">Randomizer</h2><p id="deckState">Checking for media in the Drive folder…</p>
+  <dl class="metrics"><div><dt>In deck</dt><dd id="total">0</dd></div><div><dt>Drawn</dt><dd id="seen">0</dd></div><div><dt>Liked</dt><dd id="likes">0</dd></div></dl>
+  <form id="driveForm" class="drive-form"><label for="driveFolder">Public Google Drive folder</label><input id="driveFolder" type="url" inputmode="url" autocomplete="off" spellcheck="false" required aria-describedby="driveHelp" value="https://drive.google.com/drive/folders/1gL8qC3_CY-E1TUzQhRLumZstka0_H2Kr"><p id="driveHelp" class="helper">Anyone with the link must be able to view the folder.</p><div class="actions"><button class="btn line" id="refresh" type="submit">Fetch clips</button><button class="btn subtle" id="defaultDrive" type="button">Use default folder</button></div></form><button class="btn subtle" id="reshuffle" disabled>Reset draw history</button>
+  <details><summary>Stream options</summary><label class="check"><input id="autoplay" type="checkbox"> Autoplay new clips</label><label class="check"><input id="skipRanked" type="checkbox"> Skip ranked clips</label><p class="helper">Random draws don’t repeat until you reset the history. Press <kbd>N</kbd> for the next clip.</p><label class="upload">Use local media<input id="localFiles" type="file" accept="video/*,.mp4,.webm,.mov,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple></label><a id="folderLink" href="https://drive.google.com/drive/folders/1gL8qC3_CY-E1TUzQhRLumZstka0_H2Kr" target="_blank" rel="noopener">Open clip folder</a></details>
+ </aside>
+</section>
+<section id="gallery" class="panel gallery-panel" aria-labelledby="galleryHeading">
+  <div class="panel-heading"><div><p class="eyebrow">THE WHOLE DECK</p><h2 id="galleryHeading">Bunny gallery</h2></div><span id="galleryCount" class="tag" aria-live="polite"></span></div>
+  <div class="gallery-tools"><div class="gallery-search"><label for="gallerySearch">Search media</label><input id="gallerySearch" type="search" placeholder="Search filenames, e.g. Street-Food-101"></div><div class="gallery-filter" aria-label="Media type"><button type="button" class="btn line" data-media-filter="all" aria-pressed="true">All</button><button type="button" class="btn line" data-media-filter="video" aria-pressed="false">Videos</button><button type="button" class="btn line" data-media-filter="image" aria-pressed="false">Images</button></div></div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="gallery-pages"><span id="galleryPageStatus"></span><div class="actions"><button id="galleryPrev" class="btn line">Previous</button><button id="galleryNext" class="btn line">Next</button></div></div>
+</section>
+<footer>Website made by ken kaneki and Bunny agent by dots<span>Created for Ruvvi Ch.</span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <div class="fullscreen-shell">
+    <header class="viewer-top"><div><p class="eyebrow">BUNNY VIEWER</p><h2 id="viewerTitle">Media viewer</h2></div><div class="actions viewer-top-actions"><button id="viewerCredits" type="button" class="btn line" aria-controls="creditsSlide" aria-expanded="false">Reveal credits</button><button id="viewerExit" type="button" class="btn line">Exit fullscreen</button></div></header>
+    <div id="viewerMedia" class="viewer-media"></div>
+    <div id="creditsSlide" class="credits-slide" aria-label="Stream credits" hidden><img id="creditsImage" width="1920" height="1080" alt="Nanase Ruvvi stream credits, social handles, and the Discord QR code"></div>
+    <div class="viewer-bar" id="viewerControls"><button id="viewerToggle" type="button" class="btn line" hidden>Play</button><button id="viewerLike" type="button" class="btn line" aria-pressed="false">♡ Like</button><button id="viewerAdd" type="button" class="btn primary">Add to tier list</button><button id="viewerDraw" type="button" class="btn line">Next random</button></div>
+    <aside id="viewerRank" class="viewer-rank" hidden aria-labelledby="viewerRankHeading"><div class="panel-heading"><div><p class="eyebrow">RUVVI’S RATINGS</p><h2 id="viewerRankHeading">Tier list</h2></div><button id="viewerRankClose" class="btn subtle" type="button">Close tiers</button></div><p id="viewerRankName"></p><div id="viewerDragSource"></div><div id="viewerRankRows"></div></aside>
+  </div>
+</dialog>
+<dialog id="rankDialog"><form method="dialog"><p class="eyebrow">CHOOSE A RANK</p><h2 id="rankName">Rank this clip</h2><div id="rankButtons" class="rank-buttons"></div><div class="dialog-actions"><button class="btn subtle" id="removeCard" type="button">Remove cover</button><button class="btn line" value="cancel">Close</button></div></form></dialog>
+<dialog id="clearDialog"><form method="dialog"><p class="eyebrow">RESET THE BOARD</p><h2>Clear the tier list?</h2><p>This removes ranked and unranked covers. Likes and draw history stay.</p><div class="dialog-actions"><button class="btn line" value="cancel">Cancel</button><button class="btn primary" id="confirmClear" type="button">Clear tiers</button></div></form></dialog>
+<dialog id="ruvviIntro" aria-label="Nanase Ruvvi opening logo">
+  <div class="intro-stage" id="introStage" aria-hidden="true">
+    <svg id="ruvvi-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Glossy bunny pink fill -->
+        <linearGradient id="pinkBubble" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff0f6" />
+          <stop offset="28%" stop-color="#ffc1d9" />
+          <stop offset="72%" stop-color="#ff8fb8" />
+          <stop offset="100%" stop-color="#ff699e" />
+        </linearGradient>
+
+        <!-- Inner ear deeper pink -->
+        <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffdce9" />
+          <stop offset="100%" stop-color="#ff9ec2" />
+        </linearGradient>
+
+        <!-- Leaf gradient -->
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c8f573" />
+          <stop offset="60%" stop-color="#88d63e" />
+          <stop offset="100%" stop-color="#5ca823" />
+        </linearGradient>
+
+        <!-- Star gradient -->
+        <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff6a8" />
+          <stop offset="100%" stop-color="#ffd83b" />
+        </linearGradient>
+
+        <!-- Diagonal gloss sweep -->
+        <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="45%" stop-color="#ffffff" stop-opacity="0.48" />
+          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+
+        <clipPath id="shimmerClip">
+          <rect x="20" y="60" width="472" height="420" rx="40" />
+        </clipPath>
+      </defs>
+
+      <!-- LEFT BUNNY EAR (folded/fluffy) -->
+      <g class="anim-ear-left">
+        <!-- Scalloped outer white sticker border -->
+        <path d="M112 248 C62 210, 74 118, 152 108 C210 100, 238 158, 232 232 L226 278 L102 276 Z"
+              fill="#ffffff" stroke="#ffffff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Frill scallops -->
+        <g fill="#ffffff" stroke="#ff4785" stroke-width="5">
+          <circle cx="98" cy="175" r="14" />
+          <circle cx="109" cy="146" r="15" />
+          <circle cx="131" cy="123" r="15" />
+          <circle cx="160" cy="112" r="15" />
+          <circle cx="189" cy="116" r="14" />
+        </g>
+        <!-- Main ear pink body -->
+        <path d="M112 248 C62 210, 74 118, 152 108 C210 100, 238 158, 232 232 L226 278 L102 276 Z"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6" stroke-linejoin="round"/>
+        <!-- Inner ear glossy oval -->
+        <path d="M142 152 C178 134, 214 176, 198 228 C186 266, 146 260, 134 222 C122 186, 124 162, 142 152 Z"
+              fill="url(#earInner)" opacity="0.88"/>
+        <!-- White gloss highlights -->
+        <ellipse cx="144" cy="166" rx="18" ry="8" transform="rotate(-24 144 166)" fill="#ffffff" opacity="0.75"/>
+        <circle cx="123" cy="196" r="5" fill="#ffffff" opacity="0.8"/>
+      </g>
+
+      <!-- RIGHT BUNNY EAR (tall upright) -->
+      <g class="anim-ear-right">
+        <!-- Scalloped outer white sticker border -->
+        <path d="M276 254 C262 178, 294 84, 360 76 C418 70, 428 152, 404 236 L392 276 L274 274 Z"
+              fill="#ffffff" stroke="#ffffff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Frill scallops -->
+        <g fill="#ffffff" stroke="#ff4785" stroke-width="5">
+          <circle cx="332" cy="84" r="14" />
+          <circle cx="362" cy="76" r="15" />
+          <circle cx="390" cy="86" r="15" />
+          <circle cx="408" cy="110" r="14" />
+          <circle cx="416" cy="140" r="13" />
+        </g>
+        <!-- Main ear pink body -->
+        <path d="M276 254 C262 178, 294 84, 360 76 C418 70, 428 152, 404 236 L392 276 L274 274 Z"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6" stroke-linejoin="round"/>
+        <!-- Inner ear glossy pill -->
+        <ellipse cx="348" cy="176" rx="28" ry="64" transform="rotate(14 348 176)" fill="#ffffff" opacity="0.92"/>
+        <!-- Small gloss dots -->
+        <ellipse cx="346" cy="112" rx="14" ry="7" transform="rotate(-18 346 112)" fill="#ffffff" opacity="0.8"/>
+        <circle cx="375" cy="105" r="4.5" fill="#ffffff" opacity="0.8"/>
+      </g>
+
+      <!-- CLOUD PUFFS BEHIND LEAVES -->
+      <g fill="#ff9bc0" stroke="#ffffff" stroke-width="10" stroke-linejoin="round">
+        <path d="M40 288 C26 266, 52 246, 72 256 C86 240, 118 248, 122 270 L122 296 L40 296 Z" />
+        <path d="M372 288 C374 256, 408 242, 428 258 C450 248, 476 266, 466 290 L372 296 Z" />
+      </g>
+
+      <!-- GREEN SPROUT LEAVES -->
+      <g class="anim-leaf-left">
+        <path d="M110 278 C96 242, 56 238, 52 266 C64 282, 92 286, 110 278 Z"
+              fill="url(#leafGrad)" stroke="#4c8c1d" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M112 278 C126 244, 162 242, 168 268 C154 284, 130 286, 112 278 Z"
+              fill="url(#leafGrad)" stroke="#4c8c1d" stroke-width="4.5" stroke-linejoin="round"/>
+      </g>
+
+      <g class="anim-leaf-right">
+        <path d="M380 278 C366 242, 330 240, 324 266 C338 282, 364 286, 380 278 Z"
+              fill="url(#leafGrad)" stroke="#4c8c1d" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M382 278 C398 244, 434 242, 438 268 C424 284, 400 286, 382 278 Z"
+              fill="url(#leafGrad)" stroke="#4c8c1d" stroke-width="4.5" stroke-linejoin="round"/>
+      </g>
+
+      <!-- HEAVY WHITE STICKER BASE FOR WORDMARK -->
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="32" stroke-linejoin="round" stroke-linecap="round">
+        <!-- r -->
+        <path d="M58 418 L58 318 C58 292, 96 286, 118 302 C136 314, 134 344, 112 350 C100 354, 96 364, 96 378 L96 418 Z" />
+        <!-- u -->
+        <path d="M148 314 C148 294, 174 294, 174 314 L174 366 C174 384, 200 384, 200 366 L200 314 C200 294, 226 294, 226 314 L226 382 C226 426, 148 426, 148 382 Z" />
+        <!-- v1 -->
+        <path d="M236 312 C240 294, 266 294, 270 314 L280 354 L290 314 C294 294, 320 294, 324 312 L302 414 C296 432, 264 432, 258 414 Z" />
+        <!-- v2 -->
+        <path d="M326 312 C330 294, 356 294, 360 314 L370 354 L380 314 C384 294, 410 294, 414 312 L392 414 C386 432, 354 432, 348 414 Z" />
+        <!-- i stem -->
+        <rect x="412" y="346" width="44" height="84" rx="22" />
+        <!-- i dot -->
+        <circle cx="434" cy="312" r="24" />
+      </g>
+
+      <!-- LETTER: R -->
+      <g class="anim-letter anim-r">
+        <path d="M58 418 L58 318 C58 292, 96 286, 118 302 C136 314, 134 344, 112 350 C100 354, 96 364, 96 378 L96 418 Z"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6.5" stroke-linejoin="round"/>
+        <ellipse cx="78" cy="322" rx="10" ry="6" transform="rotate(-20 78 322)" fill="#fff" opacity="0.85"/>
+        <!-- x sparkle on r -->
+        <path d="M50 326 L62 338 M62 326 L50 338" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- LETTER: U -->
+      <g class="anim-letter anim-u">
+        <path d="M148 314 C148 294, 174 294, 174 314 L174 366 C174 384, 200 384, 200 366 L200 314 C200 294, 226 294, 226 314 L226 382 C226 426, 148 426, 148 382 Z"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6.5" stroke-linejoin="round"/>
+        <ellipse cx="162" cy="326" rx="6" ry="12" fill="#fff" opacity="0.85"/>
+        <ellipse cx="212" cy="326" rx="6" ry="12" fill="#fff" opacity="0.85"/>
+      </g>
+
+      <!-- LETTER: V1 -->
+      <g class="anim-letter anim-v1">
+        <path d="M236 312 C240 294, 266 294, 270 314 L280 354 L290 314 C294 294, 320 294, 324 312 L302 414 C296 432, 264 432, 258 414 Z"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6.5" stroke-linejoin="round"/>
+        <ellipse cx="255" cy="324" rx="5.5" ry="11" transform="rotate(-12 255 324)" fill="#fff" opacity="0.85"/>
+        <ellipse cx="305" cy="324" rx="5.5" ry="11" transform="rotate(12 305 324)" fill="#fff" opacity="0.85"/>
+      </g>
+
+      <!-- LETTER: V2 -->
+      <g class="anim-letter anim-v2">
+        <path d="M326 312 C330 294, 356 294, 360 314 L370 354 L380 314 C384 294, 410 294, 414 312 L392 414 C386 432, 354 432, 348 414 Z"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6.5" stroke-linejoin="round"/>
+        <ellipse cx="345" cy="324" rx="5.5" ry="11" transform="rotate(-12 345 324)" fill="#fff" opacity="0.85"/>
+        <ellipse cx="395" cy="324" rx="5.5" ry="11" transform="rotate(12 395 324)" fill="#fff" opacity="0.85"/>
+      </g>
+
+      <!-- LETTER: I STEM -->
+      <g class="anim-letter anim-i-stem">
+        <rect x="412" y="346" width="44" height="84" rx="22"
+              fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6.5"/>
+        <ellipse cx="426" cy="366" rx="5" ry="11" fill="#fff" opacity="0.85"/>
+      </g>
+
+      <!-- LETTER: I DOT (Pixar-style double hopper!) -->
+      <g class="anim-letter anim-i-dot">
+        <circle cx="434" cy="312" r="24" fill="url(#pinkBubble)" stroke="#ff4785" stroke-width="6.5"/>
+        <ellipse cx="427" cy="303" rx="8" ry="5" transform="rotate(-25 427 303)" fill="#fff" opacity="0.9"/>
+        <circle cx="442" cy="300" r="3" fill="#fff" opacity="0.85"/>
+      </g>
+
+      <!-- PUFFY YELLOW STARS -->
+      <!-- Top center star -->
+      <g class="anim-star anim-star-top">
+        <path d="M266 244 L274 260 L292 263 L279 275 L282 292 L266 284 L250 292 L253 275 L240 263 L258 260 Z"
+              fill="url(#starGrad)" stroke="#e59617" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <!-- Star on r -->
+      <g class="anim-star anim-star-r">
+        <path d="M86 344 L92 356 L105 358 L95 367 L98 380 L86 374 L74 380 L77 367 L67 358 L80 356 Z"
+              fill="url(#starGrad)" stroke="#e59617" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+      <!-- Star on u -->
+      <g class="anim-star anim-star-u">
+        <path d="M188 362 L194 374 L207 376 L197 385 L200 398 L188 392 L176 398 L179 385 L169 376 L182 374 Z"
+              fill="url(#starGrad)" stroke="#e59617" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+      <!-- Star on i -->
+      <g class="anim-star anim-star-i">
+        <path d="M432 364 L438 375 L450 377 L441 386 L443 398 L432 392 L421 398 L423 386 L414 377 L426 375 Z"
+              fill="url(#starGrad)" stroke="#e59617" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Diagonal Shimmer Sweep -->
+      <g clip-path="url(#shimmerClip)" pointer-events="none">
+        <polygon class="anim-shimmer" points="0,0 70,0 -40,512 -110,512" fill="url(#shimmerGrad)" />
+      </g>
+    </svg>
+  </div>
+  <button type="button" id="skipIntro" autofocus>Skip intro</button>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
