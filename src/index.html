@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Draw, watch and rank weird street food live with Ruvvi Ch.">
-<meta name="theme-color" content="#fff5ed"><title>Tierlist stream</title>
-<link rel="icon" href="/nanase-ruvvi-logo.jpg" type="image/jpeg"><link rel="stylesheet" href="/style.css?v=9">
+<meta name="theme-color" content="#fff9fb"><title>Tierlist stream</title>
+<link rel="icon" href="/nanase-ruvvi-logo.jpg" type="image/jpeg"><link rel="stylesheet" href="/style.css?v=10">
 <script type="module" src="/app.js?v=9"></script>
 <link rel="stylesheet" href="/intro.css?v=1">
 <script type="module" src="/intro.js?v=2"></script>
@@ -13,27 +13,27 @@
 <header class="bar"><a href="/" class="wordmark" aria-label="Nanase Ruvvi home"><img src="/nanase-ruvvi-logo.jpg" alt="" width="35" height="35">Nanase Ruvvi<span>Stream desk</span></a><div id="syncStatus" class="sync" role="status"><i></i><span>Checking Drive…</span></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-  <div class="hero-copy"><p class="eyebrow">THE BUNBUN TASTING CLUB</p><h1 id="title" tabindex="-1">Tierlist stream</h1><p>Weird street food. Honest rankings.<br>What’s going in S tier tonight?</p><div class="actions"><a class="btn primary" href="#watch">Go to the clip deck</a><a class="btn line" href="#gallery">Bunny gallery</a></div></div>
-  <div class="hero-art"><div class="art-ring"></div><img src="/ruvvi.webp" alt="Ruvvi’s silver-haired bunny model holding a carton of fries"><span class="stamp">THE FOOD<br>REVIEW EDITION</span></div>
+  <div class="hero-copy"><h1 id="title" tabindex="-1">Tierlist stream</h1><p>Ruvvi’s street food review</p></div>
+  <nav class="actions" aria-label="Stream shortcuts"><a class="btn primary" href="#watch">Clip deck</a><a class="btn line" href="#gallery">Bunny gallery</a></nav>
 </section>
 <section class="panel board-panel" aria-labelledby="boardHeading">
-  <div class="panel-heading"><div><p class="eyebrow">RUVVI’S RATINGS</p><h2 id="boardHeading">Tier list</h2></div><div class="actions"><button id="save" class="btn line" type="button">Save</button><button id="export" class="btn primary" type="button">Export tier list</button><button id="clear" class="btn subtle" type="button">Clear</button></div></div>
+  <div class="panel-heading"><div><h2 id="boardHeading">Tier list</h2></div><div class="actions"><button id="save" class="btn line" type="button">Save</button><button id="export" class="btn primary" type="button">Export tier list</button><button id="clear" class="btn subtle" type="button">Clear</button></div></div>
   <div id="tiers"></div><div class="board-note"><span>Drag a cover into a tier, or tap it to choose a rank.</span><span id="rankCount">0 ranked</span></div>
 </section>
 <section class="stream-grid" id="watch" aria-labelledby="clipHeading">
- <article class="panel player-panel"><div class="panel-heading"><div><p class="eyebrow">THE CLIP DECK</p><h2 id="clipHeading">Ready to draw?</h2></div><span id="clipSource" class="tag">Google Drive</span></div>
-  <div class="player-dock" id="playerDock"><div class="player" id="player"><div class="placeholder" id="placeholder"><img src="/favicon.svg" alt=""><strong>What’s the next bite?</strong><span>Draw media or open Bunny gallery.</span></div></div></div>
+ <article class="panel player-panel"><div class="panel-heading"><div><h2 id="clipHeading">Ready to draw?</h2></div><span id="clipSource" class="tag">Google Drive</span></div>
+  <div class="player-dock" id="playerDock"><div class="player" id="player"><div class="placeholder" id="placeholder"><strong>No clip selected</strong><span>Draw a random clip or pick one from Bunny gallery.</span></div></div></div>
   <p id="playerMessage" class="helper" role="status"></p>
   <div class="clip-actions"><button class="btn primary" id="draw" disabled>Draw random clip</button><button class="btn line" id="like" disabled aria-pressed="false">♡ Like</button><button class="btn line" id="add" disabled>Add to tier list</button><button class="btn line" id="fullscreen">Fullscreen viewer</button><a class="btn subtle" id="openDrive" target="_blank" rel="noopener" hidden>Open in Drive</a></div>
  </article>
- <aside class="panel deck-panel" aria-labelledby="deckHeading"><p class="eyebrow">STREAM CONTROLS</p><h2 id="deckHeading">Randomizer</h2><p id="deckState">Checking for media in the Drive folder…</p>
+ <aside class="panel deck-panel" aria-labelledby="deckHeading"><h2 id="deckHeading">Randomizer</h2><p id="deckState">Checking for media in the Drive folder…</p>
   <dl class="metrics"><div><dt>In deck</dt><dd id="total">0</dd></div><div><dt>Drawn</dt><dd id="seen">0</dd></div><div><dt>Liked</dt><dd id="likes">0</dd></div></dl>
   <form id="driveForm" class="drive-form"><label for="driveFolder">Public Google Drive folder</label><input id="driveFolder" type="url" inputmode="url" autocomplete="off" spellcheck="false" required aria-describedby="driveHelp" value="https://drive.google.com/drive/folders/1gL8qC3_CY-E1TUzQhRLumZstka0_H2Kr"><p id="driveHelp" class="helper">Anyone with the link must be able to view the folder.</p><div class="actions"><button class="btn line" id="refresh" type="submit">Fetch clips</button><button class="btn subtle" id="defaultDrive" type="button">Use default folder</button></div></form><button class="btn subtle" id="reshuffle" disabled>Reset draw history</button>
   <details><summary>Stream options</summary><label class="check"><input id="autoplay" type="checkbox"> Autoplay new clips</label><label class="check"><input id="skipRanked" type="checkbox"> Skip ranked clips</label><p class="helper">Random draws don’t repeat until you reset the history. Press <kbd>N</kbd> for the next clip.</p><label class="upload">Use local media<input id="localFiles" type="file" accept="video/*,.mp4,.webm,.mov,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple></label><a id="folderLink" href="https://drive.google.com/drive/folders/1gL8qC3_CY-E1TUzQhRLumZstka0_H2Kr" target="_blank" rel="noopener">Open clip folder</a></details>
  </aside>
 </section>
 <section id="gallery" class="panel gallery-panel" aria-labelledby="galleryHeading">
-  <div class="panel-heading"><div><p class="eyebrow">THE WHOLE DECK</p><h2 id="galleryHeading">Bunny gallery</h2></div><span id="galleryCount" class="tag" aria-live="polite"></span></div>
+  <div class="panel-heading"><div><h2 id="galleryHeading">Bunny gallery</h2></div><span id="galleryCount" class="tag" aria-live="polite"></span></div>
   <div class="gallery-tools"><div class="gallery-search"><label for="gallerySearch">Search media</label><input id="gallerySearch" type="search" placeholder="Search filenames, e.g. Street-Food-101"></div><div class="gallery-filter" aria-label="Media type"><button type="button" class="btn line" data-media-filter="all" aria-pressed="true">All</button><button type="button" class="btn line" data-media-filter="video" aria-pressed="false">Videos</button><button type="button" class="btn line" data-media-filter="image" aria-pressed="false">Images</button></div></div>
   <div class="gallery-grid" id="galleryGrid"></div>
   <div class="gallery-pages"><span id="galleryPageStatus"></span><div class="actions"><button id="galleryPrev" class="btn line">Previous</button><button id="galleryNext" class="btn line">Next</button></div></div>
@@ -42,15 +42,15 @@
 </main>
 <dialog id="viewer" aria-labelledby="viewerTitle">
   <div class="fullscreen-shell">
-    <header class="viewer-top"><div><p class="eyebrow">BUNNY VIEWER</p><h2 id="viewerTitle">Media viewer</h2></div><div class="actions viewer-top-actions"><button id="viewerCredits" type="button" class="btn line" aria-controls="creditsSlide" aria-expanded="false">Reveal credits</button><button id="viewerExit" type="button" class="btn line">Exit fullscreen</button></div></header>
+    <header class="viewer-top"><div><h2 id="viewerTitle">Media viewer</h2></div><div class="actions viewer-top-actions"><button id="viewerCredits" type="button" class="btn line" aria-controls="creditsSlide" aria-expanded="false">Reveal credits</button><button id="viewerExit" type="button" class="btn line">Exit fullscreen</button></div></header>
     <div id="viewerMedia" class="viewer-media"></div>
     <div id="creditsSlide" class="credits-slide" aria-label="Stream credits" hidden><img id="creditsImage" width="1920" height="1080" alt="Nanase Ruvvi stream credits, social handles, and the Discord QR code"></div>
     <div class="viewer-bar" id="viewerControls"><button id="viewerToggle" type="button" class="btn line" hidden>Play</button><button id="viewerLike" type="button" class="btn line" aria-pressed="false">♡ Like</button><button id="viewerAdd" type="button" class="btn primary">Add to tier list</button><button id="viewerDraw" type="button" class="btn line">Next random</button></div>
-    <aside id="viewerRank" class="viewer-rank" hidden aria-labelledby="viewerRankHeading"><div class="panel-heading"><div><p class="eyebrow">RUVVI’S RATINGS</p><h2 id="viewerRankHeading">Tier list</h2></div><button id="viewerRankClose" class="btn subtle" type="button">Close tiers</button></div><p id="viewerRankName"></p><div id="viewerDragSource"></div><div id="viewerRankRows"></div></aside>
+    <aside id="viewerRank" class="viewer-rank" hidden aria-labelledby="viewerRankHeading"><div class="panel-heading"><div><h2 id="viewerRankHeading">Tier list</h2></div><button id="viewerRankClose" class="btn subtle" type="button">Close tiers</button></div><p id="viewerRankName"></p><div id="viewerDragSource"></div><div id="viewerRankRows"></div></aside>
   </div>
 </dialog>
-<dialog id="rankDialog"><form method="dialog"><p class="eyebrow">CHOOSE A RANK</p><h2 id="rankName">Rank this clip</h2><div id="rankButtons" class="rank-buttons"></div><div class="dialog-actions"><button class="btn subtle" id="removeCard" type="button">Remove cover</button><button class="btn line" value="cancel">Close</button></div></form></dialog>
-<dialog id="clearDialog"><form method="dialog"><p class="eyebrow">RESET THE BOARD</p><h2>Clear the tier list?</h2><p>This removes ranked and unranked covers. Likes and draw history stay.</p><div class="dialog-actions"><button class="btn line" value="cancel">Cancel</button><button class="btn primary" id="confirmClear" type="button">Clear tiers</button></div></form></dialog>
+<dialog id="rankDialog"><form method="dialog"><h2 id="rankName">Rank this clip</h2><div id="rankButtons" class="rank-buttons"></div><div class="dialog-actions"><button class="btn subtle" id="removeCard" type="button">Remove cover</button><button class="btn line" value="cancel">Close</button></div></form></dialog>
+<dialog id="clearDialog"><form method="dialog"><h2>Clear the tier list?</h2><p>This removes ranked and unranked covers. Likes and draw history stay.</p><div class="dialog-actions"><button class="btn line" value="cancel">Cancel</button><button class="btn primary" id="confirmClear" type="button">Clear tiers</button></div></form></dialog>
 <dialog id="ruvviIntro" aria-label="Nanase Ruvvi opening logo">
   <div class="intro-stage" id="introStage" aria-hidden="true">
     <svg id="ruvvi-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
